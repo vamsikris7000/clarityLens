@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClarityLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,460;0,8..60,560;1,8..60,460&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=api-guide">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f4efe8'/%3E%3Ccircle cx='14' cy='14' r='6.5' fill='none' stroke='%230e6b66' stroke-width='2'/%3E%3Cpath d='M19 19.2 24 24.2' stroke='%230e6b66' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body data-layout="corner">
+  <header class="top"><div class="top-inner">
+    <div class="brand"><span class="mark" data-icon="lens"></span>ClarityLens</div>
+    <button id="open-guide" class="reset guide-button" type="button" aria-haspopup="dialog">API Setup Guide</button>
+    <button id="reset" class="reset" type="button" hidden>New chat</button>
+  </div></header>
+  <div class="viewbar">
+    <nav id="views" aria-label="Interface layout">
+      <button type="button" data-view="inline" aria-pressed="false">Reply lens</button>
+      <button type="button" data-view="corner" aria-pressed="true">Chat lens</button>
+      <button type="button" data-view="side" aria-pressed="false">Side questions</button>
+    </nav>
+    <span id="view-note">One lens for the whole chat</span>
+  </div>
+  <main>
+    <div class="chat">
+    <section id="thread" class="thread" aria-label="Conversation" aria-live="polite">
+      <div id="welcome" class="welcome">
+        <span class="hero-mark" data-icon="lens"></span>
+        <h1>What are you curious about?</h1>
+        <p>Start with a question or try an example below.</p>
+        <div class="examples" aria-label="Example prompts">
+          <button type="button" data-pancake-demo>How do I make blueberry pancakes?</button>
+          <button type="button">Why does coffee taste sour?</button>
+          <button type="button">Why do plants lean toward light?</button>
+        </div>
+      </div>
+    </section>
+    <div class="dock">
+      <form id="compose" class="compose">
+        <label class="sr-only" for="prompt">Message</label>
+        <textarea id="prompt" rows="1" maxlength="6000" placeholder="Ask anything…" required></textarea>
+        <button class="send" type="submit" aria-label="Send message" data-icon="send"></button>
+      </form>
+      <div id="chat-lens"></div>
+      <p class="hint" id="hint" role="status"></p>
+      <p id="api-status" class="api-status" role="status">Your APIs are not set up yet. Use the API Setup Guide to connect them.</p>
+    </div>
+    </div>
+    <aside id="side-panel" class="side-panel" aria-labelledby="side-title">
+      <div class="side-heading"><span class="mark" data-icon="lens"></span><h2 id="side-title">Side questions</h2></div>
+      <div id="side-content" class="side-content">
+        <p class="status">Suggested follow-ups will appear after the first reply.</p>
+      </div>
+    </aside>
+  </main>
+  <dialog id="api-guide" aria-labelledby="guide-title">
+    <header class="guide-header">
+      <h2 id="guide-title">API Setup Guide</h2>
+      <form method="dialog"><button type="submit" class="reset">Close</button></form>
+    </header>
+    <ol>
+      <li><a href=".env.example" download=".env.example">Download .env.example</a> or use the copy included with the app. Copy it to <code>.env</code> beside <code>server.mjs</code>.</li>
+      <li><strong>Chat and side questions.</strong> Enter your OpenAI-compatible chat endpoint, model ID, and API key in <code>CHAT_API_URL</code>, <code>CHAT_MODEL</code>, and <code>CHAT_API_KEY</code>.</li>
+      <li><strong>Google Search.</strong> Enter your Bright Data key and SERP zone name in <code>BRIGHT_DATA_API_KEY</code> and <code>BRIGHT_DATA_SERP_ZONE</code>. You can set up either service first.</li>
+      <li>In the app folder, run <code>node --env-file=.env server.mjs</code> with Node.js 20 or later. Open <code>http://127.0.0.1:3000</code> in your browser.</li>
+    </ol>
+    <p>Keep your <code>.env</code> private. After editing it, restart the server and reload the app.</p>
+  </dialog>
+  <template id="lens-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.7"/><path d="m15 15 4.6 4.6"/></svg></template>
+  <template id="send-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-5.5 5.5L12 5l5.5 5.5"/></svg></template>
+  <script src="app.js?v=api-guide" defer></script>
+</body>
+</html>
