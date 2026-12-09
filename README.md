@@ -18,6 +18,11 @@ Switch between layouts using the buttons above the chat. The main conversation s
 - **`server.mjs`** is the Node.js server. It serves the app, reports which services are configured through `GET /api/status`, sends chat and side-question requests through `POST /api/chat`, and fetches Google results through `POST /api/search`. API credentials stay on the server.
 - **`.env.example`** lists the settings for the chat and search providers. Copy it to a private `.env` file to configure live services.
 
+## Research Aim: Which Interface Helps Users Get Clarification Fastest?
+ClarityLens compares three ways to get clarification during a chatbot conversation: a lens beneath each reply, a single lens at the chat level, and a panel of suggested follow-up questions. The main research question is which interface helps users reach a correct understanding in the least time?
+
+The primary measure is the time from reading the original reply to correctly answering a question that requires clarification. We also track the number of clicks and searches, plus whether users can resume the original task. This lets us compare speed while checking that users actually understood the answer.
+
 ## Connect live APIs
 
 Copy `.env.example` to `.env` beside `server.mjs`. You can configure either service independently. The **API Setup Guide** in the app header also explains these settings.
